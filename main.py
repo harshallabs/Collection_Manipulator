@@ -16,6 +16,9 @@ Press 2 to update Grade
 Press 3 to update subject 
 Press 4 to Main menu
 '''
+students =[]
+all_subjects = set()
+
 while True:
     print(menu)
 
@@ -29,40 +32,56 @@ while True:
         name = input("Name: ")
         age = int(input("Age: "))
         grade = input("Grade: ")        
-        dof = input("Date of Birth (YYYY-MM-DD): ")
-        subject = input("Subjects (Comma-separated): ")
+        dob = input("Date of Birth (YYYY-MM-DD): ")
+        subject = input("Subjects (Comma-separated): ").split(",")
+
+        
+
+        # students = {'Student ID':id ,'|' 'Name': name,'age': age, 'grade': grade ,'Subjects': subject}
+        id_dob = (id,dob)
+        
+        record = {id:{"name":name,"age":age,"grade":grade,"subjects":subject,"id_dob":id_dob}}
+
+        students.append(record)
+
+        for s in subject:
+            all_subjects.add(s.strip())
 
         print("\nStudent added successfully!")
-
-
 
 
         
     elif choice == 2:
         print("--- Display All Students ---")
-        pass
+        for record in students:
+            for sid,info in record.items():
+                print(f"Student ID:{sid} | Name: {info['name']} | Age: {info['age']} | Subjects:{info['subjects']}")
+        
+        
+
+
     elif choice == 3:
-        while True:
-            print(options)
-            press = int(input("Enter your choice: "))
-
-            if press == 1:
-                new_name = input("Update students name: ")
-            elif press == 2:
-                new_grade = input("Update grade: ")
-            elif press == 3:
-                new_subject = input("Update subject: ")
-            elif press == 4:
-                print("Going to main menu")
-                break
-            else:
-                print("Please enter valid input!")
-
+         sid = int(input("Enter Student ID to update: "))
+         for record in students:
+            if sid in record:
+                record[sid]["name"] = input("New name: ")
+                record[sid]["age"] = int(input("New age: "))
+                record[sid]["grade"] = input("New grade: ")
+                print("Student updated successfully!")
 
     elif choice == 4:
-        pass
+        sid = int(input("Enter Student ID to delete: "))
+        for record in students:
+            if sid in record:
+                del students[students.index(record)]   # del keyword
+                print("Student deleted successfully!")
+                break
     elif choice == 5:
-        pass
+         print("\n--- Subjects Offered ---")
+         for subject in all_subjects:
+            print("-", subject)
+
+            
     elif choice == 6:
         print("Thank you for using the Student Data Organizer")
         print("Exiting the program")
