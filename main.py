@@ -12,8 +12,8 @@ Select an Option:
 options='''
 --- Update Student Informaion ---
 Press 1 to update students name
-Press 2 to update Grade
-Press 3 to update subject 
+Press 2 to update age 
+Press 3 to update Grade
 Press 4 to Main menu
 '''
 students =[]
@@ -56,18 +56,32 @@ while True:
         for record in students:
             for sid,info in record.items():
                 print(f"Student ID:{sid} | Name: {info['name']} | Age: {info['age']} | Subjects:{info['subjects']}")
-        
-        
-
 
     elif choice == 3:
-         sid = int(input("Enter Student ID to update: "))
-         for record in students:
-            if sid in record:
-                record[sid]["name"] = input("New name: ")
-                record[sid]["age"] = int(input("New age: "))
-                record[sid]["grade"] = input("New grade: ")
-                print("Student updated successfully!")
+            
+            print(options)
+            press = int(input("Enter your choice to update: "))
+            sid = int(input("Enter Student ID to update: "))
+            
+            for record in students:
+                
+                if sid in record:
+                    if press == 1:
+                        
+                        record[sid]["name"] = input("New name: ")
+
+                    elif press == 2:
+                        record[sid]["age"] = int(input("New age: "))
+
+                    elif press == 3:
+                        record[sid]["grade"] = input("New grade: ")
+
+                    elif press == 4:
+                        print("going back to main menu")
+                        break
+                    else:
+                        print("Enter Valid input")
+                    print("Student updated successfully!")
 
     elif choice == 4:
         sid = int(input("Enter Student ID to delete: "))
@@ -81,7 +95,7 @@ while True:
          for subject in all_subjects:
             print("-", subject)
 
-            
+
     elif choice == 6:
         print("Thank you for using the Student Data Organizer")
         print("Exiting the program")
